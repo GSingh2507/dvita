@@ -1,8 +1,8 @@
 {
-  "name": "sahayk-emergency-platform",
+  "name": "dvita-eyewear-platform",
   "version": "1.0.0",
-  "description": "Sahayk: Emergency Response & Hospital Capacity Management Platform powered by GrowGlobal Strategies. Connected in Real Time.",
-  "author": "GrowGlobal Strategies Pvt. Ltd.",
+  "description": "DVITA: Premium Modern Eyewear E-Commerce & Retail Platform powered by GrowGlobal. See Better. Look Better.",
+  "author": "DVITA Eyewear Pvt. Ltd. / GrowGlobal Strategies",
   "license": "MIT",
   "type": "module",
   "scripts": {
