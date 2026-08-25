@@ -1,3 +1,4 @@
+import React from 'react';
 import { Camera, Star } from 'lucide-react';
 
 export const WornByDvita = () => {
@@ -33,19 +34,19 @@ export const WornByDvita = () => {
   ];
 
   return (
-    <section className="py-20 bg-[#FBF9F5]">
+    <section className="py-20 bg-[#F0F7FF] font-sans">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between border-b border-[#0D0D0D]/10 pb-6">
+        <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between border-b border-[#0284C7]/15 pb-6">
           <div>
-            <span className="text-xs font-mono text-[#C8A97E] tracking-widest uppercase font-bold block mb-1">
+            <span className="text-xs font-semibold text-[#0284C7] tracking-widest uppercase block mb-1">
               COMMUNITY EDITORIAL
             </span>
-            <h2 className="font-editorial text-3xl sm:text-4xl font-black text-[#0D0D0D]">
+            <h2 className="font-extrabold text-3xl sm:text-4xl text-[#0F172A]">
               Worn by DVITA
             </h2>
           </div>
-          <div className="flex items-center space-x-2 text-xs font-mono text-[#0D0D0D] font-bold mt-2 sm:mt-0">
-            <Camera className="w-4 h-4 text-[#C8A97E]" />
+          <div className="flex items-center space-x-2 text-xs text-[#0F172A] font-bold mt-2 sm:mt-0">
+            <Camera className="w-4 h-4 text-[#0284C7]" />
             <span>#WornByDVITA</span>
           </div>
         </div>
@@ -53,26 +54,26 @@ export const WornByDvita = () => {
         {/* Editorial Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {posts.map(p => (
-            <div key={p.id} className="group relative rounded-2xl overflow-hidden shadow-lg bg-white border border-[#0D0D0D]/10">
+            <div key={p.id} className="group relative rounded-2xl overflow-hidden shadow-md bg-white border border-[#0284C7]/15">
               <div className="h-72 overflow-hidden relative">
                 <img
                   src={p.image}
                   alt={p.handle}
                   className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0D0D0D]/80 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition"></div>
-                <div className="absolute top-3 right-3 bg-black/60 backdrop-blur-md px-2 py-1 rounded text-[10px] font-mono text-[#C8A97E] font-bold flex items-center">
-                  <Star className="w-3 h-3 fill-[#C8A97E] text-[#C8A97E] mr-1" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/80 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition"></div>
+                <div className="absolute top-3 right-3 bg-[#0F172A]/80 backdrop-blur-md px-2 py-1 rounded text-[10px] text-[#38BDF8] font-bold flex items-center">
+                  <Star className="w-3 h-3 fill-[#38BDF8] text-[#38BDF8] mr-1" />
                   <span>5.0</span>
                 </div>
               </div>
 
-              <div className="p-4 space-y-2 font-mono">
-                <div className="flex justify-between items-center text-xs">
-                  <span className="font-bold text-[#0D0D0D]">{p.handle}</span>
-                  <span className="text-[10px] text-[#C8A97E]">{p.frame}</span>
+              <div className="p-4 space-y-2 text-xs">
+                <div className="flex justify-between items-center">
+                  <span className="font-bold text-[#0F172A]">{p.handle}</span>
+                  <span className="text-[10px] text-[#0284C7] font-semibold">{p.frame}</span>
                 </div>
-                <p className="text-[11px] text-[#0D0D0D]/70 italic leading-snug">
+                <p className="text-[11px] text-[#0F172A]/70 italic leading-snug">
                   "{p.quote}"
                 </p>
               </div>

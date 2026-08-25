@@ -3,91 +3,94 @@
 
 @layer base {
   :root {
-    --font-serif: 'Playfair Display', Georgia, serif;
-    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    --color-gold: #C8A97E;
-    --color-gold-dark: #B89768;
-    --color-cream: #FBF9F5;
-    --color-obsidian: #0D0D0D;
+    --font-sans: 'Poppins', system-ui, -apple-system, sans-serif;
+    --font-serif: 'Poppins', system-ui, -apple-system, sans-serif;
+    --color-blue-primary: #0284C7;
+    --color-blue-dark: #0369A1;
+    --color-blue-light: #E0F2FE;
+    --color-ice-bg: #F0F7FF;
+    --color-midnight: #0F172A;
   }
 
   body {
-    background-color: #FBF9F5;
-    color: #0D0D0D;
-    font-family: var(--font-sans);
+    background-color: #F0F7FF;
+    color: #0F172A;
+    font-family: 'Poppins', sans-serif;
     min-height: 100vh;
     overflow-x: hidden;
   }
 
-  h1, h2, h3, .font-editorial {
-    font-family: var(--font-serif);
+  h1, h2, h3, h4, h5, h6, .font-editorial, .font-serif {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
   }
 }
 
-/* Custom Scrollbars */
+/* Custom Scrollbars in Blue Tone */
 ::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #F4F0EA;
+  background: #E0F2FE;
 }
 ::-webkit-scrollbar-thumb {
-  background: #D4CDC3;
-  border-radius: 2px;
+  background: #38BDF8;
+  border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #C8A97E;
+  background: #0284C7;
 }
 
-/* Editorial Glass & Luxury Panels */
+/* Editorial Blue Cards & Glass Panels */
 .editorial-card {
   background: #FFFFFF;
-  border: 1px solid rgba(13, 13, 13, 0.08);
+  border: 1px solid rgba(2, 132, 199, 0.15);
+  box-shadow: 0 4px 20px -5px rgba(2, 132, 199, 0.08);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .editorial-card:hover {
-  border-color: rgba(200, 169, 126, 0.6);
-  box-shadow: 0 20px 40px -15px rgba(13, 13, 13, 0.07);
+  border-color: #0284C7;
+  box-shadow: 0 20px 35px -10px rgba(2, 132, 199, 0.18);
 }
 
 .editorial-card-dark {
-  background: #141414;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #FBF9F5;
+  background: #0A1128;
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  color: #F0F7FF;
 }
 
 /* Fine hairline borders */
 .hairline-border {
-  border-color: rgba(13, 13, 13, 0.08);
+  border-color: rgba(2, 132, 199, 0.12);
 }
 
 .hairline-border-dark {
-  border-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(56, 189, 248, 0.2);
 }
 
-/* Pulse Glow & Animations */
-.pulse-gold {
-  animation: pulseGold 2.5s infinite;
+/* Pulse Blue Glow */
+.pulse-gold, .pulse-blue {
+  animation: pulseBlue 2.5s infinite;
 }
 
-@keyframes pulseGold {
+@keyframes pulseBlue {
   0% {
-    box-shadow: 0 0 0 0 rgba(200, 169, 126, 0.6);
+    box-shadow: 0 0 0 0 rgba(2, 132, 199, 0.6);
   }
   70% {
-    box-shadow: 0 0 0 12px rgba(200, 169, 126, 0);
+    box-shadow: 0 0 0 14px rgba(2, 132, 199, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(200, 169, 126, 0);
+    box-shadow: 0 0 0 0 rgba(2, 132, 199, 0);
   }
 }
 
-/* Map marker custom animations */
+/* Leaflet Map in Deep Sapphire Blue */
 .leaflet-container {
   width: 100%;
   height: 100%;
-  background-color: #141414 !important;
-  font-family: inherit;
+  background-color: #0A1128 !important;
+  font-family: 'Poppins', sans-serif !important;
 }

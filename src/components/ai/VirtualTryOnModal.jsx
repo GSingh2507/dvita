@@ -1,11 +1,10 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useDvita } from '../../context/DvitaContext';
-import { Camera, X, RefreshCcw, Sparkles, CheckCircle2, ShoppingBag, ShieldCheck } from 'lucide-react';
+import { X, RefreshCcw, Sparkles, ShoppingBag } from 'lucide-react';
 
 export const VirtualTryOnModal = () => {
   const { activeModal, setActiveModal, selectedProduct, products, setSelectedProduct, addToCart } = useDvita();
   
-  const [cameraActive, setCameraActive] = useState(true);
   const [activeColor, setActiveColor] = useState(selectedProduct?.colors[0]);
   const [fitScore, setFitScore] = useState(94);
   const [fitMessage, setFitMessage] = useState("Optimal Bridge Alignment & Temple Length");
@@ -15,14 +14,14 @@ export const VirtualTryOnModal = () => {
   const curColor = activeColor || selectedProduct.colors[0];
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-      <div className="bg-[#0D0D0D] border border-[#262626] rounded-3xl max-w-4xl w-full p-6 text-[#FBF9F5] shadow-2xl space-y-6 relative overflow-hidden">
+    <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 font-sans">
+      <div className="bg-[#0A1128] border border-[#1E293B] rounded-3xl max-w-4xl w-full p-6 text-[#F0F7FF] shadow-2xl space-y-6 relative overflow-hidden">
         
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#262626] pb-3">
+        <div className="flex items-center justify-between border-b border-[#1E293B] pb-3">
           <div className="flex items-center space-x-2">
-            <Sparkles className="w-5 h-5 text-[#C8A97E] animate-pulse" />
-            <h3 className="font-editorial text-xl font-extrabold text-white tracking-wide uppercase">
+            <Sparkles className="w-5 h-5 text-[#38BDF8] animate-pulse" />
+            <h3 className="text-xl font-extrabold text-white tracking-wide uppercase">
               DVITA VIRTUAL TRY-ON STUDIO™
             </h3>
           </div>
@@ -38,7 +37,7 @@ export const VirtualTryOnModal = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           
           {/* Left 7 Cols: Camera Stream Viewport */}
-          <div className="lg:col-span-7 bg-[#141414] border border-[#262626] rounded-2xl h-96 relative overflow-hidden flex items-center justify-center">
+          <div className="lg:col-span-7 bg-[#0F172A] border border-[#1E293B] rounded-2xl h-96 relative overflow-hidden flex items-center justify-center">
             
             {/* Simulated Model / Selfie Canvas with Eyewear Overlay */}
             <div className="relative w-full h-full flex items-center justify-center">
@@ -58,18 +57,18 @@ export const VirtualTryOnModal = () => {
               </div>
 
               {/* Target Alignment Mesh Overlay */}
-              <div className="absolute inset-0 border-2 border-dashed border-[#C8A97E]/30 rounded-2xl pointer-events-none flex items-center justify-center">
-                <div className="text-[10px] font-mono text-[#C8A97E] bg-black/60 px-3 py-1 rounded-full border border-[#C8A97E]/40 font-bold">
+              <div className="absolute inset-0 border-2 border-dashed border-[#38BDF8]/40 rounded-2xl pointer-events-none flex items-center justify-center">
+                <div className="text-[10px] text-[#38BDF8] bg-black/70 px-3 py-1 rounded-full border border-[#38BDF8]/40 font-bold">
                   ✓ FACIAL MESH LOCKED • {selectedProduct.frameShape}
                 </div>
               </div>
             </div>
 
             {/* AI Fit Score Floating Badge */}
-            <div className="absolute bottom-4 left-4 bg-black/90 backdrop-blur-md border border-[#C8A97E] px-4 py-2 rounded-2xl flex items-center space-x-3 shadow-xl font-mono">
+            <div className="absolute bottom-4 left-4 bg-[#0A1128]/95 backdrop-blur-md border border-[#0284C7] px-4 py-2 rounded-2xl flex items-center space-x-3 shadow-xl">
               <div className="text-center">
-                <span className="text-[9px] text-[#A3A3A3] block uppercase">DVITA FIT SCORE</span>
-                <span className="text-xl font-extrabold text-[#C8A97E]">{fitScore} / 100</span>
+                <span className="text-[9px] text-[#94A3B8] block uppercase">DVITA FIT SCORE</span>
+                <span className="text-xl font-extrabold text-[#38BDF8]">{fitScore} / 100</span>
               </div>
               <div className="text-[10px] text-emerald-400 font-bold border-l border-gray-700 pl-3">
                 {fitMessage}
@@ -80,7 +79,7 @@ export const VirtualTryOnModal = () => {
             <div className="absolute top-4 right-4 flex space-x-2">
               <button
                 onClick={() => setFitScore(90 + Math.floor(Math.random() * 8))}
-                className="p-2 rounded-full bg-black/70 border border-white/20 text-white hover:text-[#C8A97E] transition"
+                className="p-2 rounded-full bg-black/70 border border-white/20 text-white hover:text-[#38BDF8] transition"
                 title="Recalibrate Fit"
               >
                 <RefreshCcw className="w-4 h-4" />
@@ -89,15 +88,15 @@ export const VirtualTryOnModal = () => {
           </div>
 
           {/* Right 5 Cols: Frame Selector & Specs */}
-          <div className="lg:col-span-5 space-y-5 font-mono text-xs">
+          <div className="lg:col-span-5 space-y-5 text-xs">
             <div>
-              <span className="text-[10px] text-[#C8A97E] uppercase font-bold tracking-widest block">
+              <span className="text-[10px] text-[#38BDF8] uppercase font-bold tracking-wider block">
                 {selectedProduct.category} • {selectedProduct.frameShape}
               </span>
-              <h4 className="font-editorial text-2xl font-bold text-white mt-0.5">
+              <h4 className="text-2xl font-bold text-white mt-0.5">
                 {selectedProduct.name}
               </h4>
-              <div className="text-sm font-bold text-[#C8A97E] mt-1">₹{selectedProduct.price}</div>
+              <div className="text-sm font-bold text-[#38BDF8] mt-1">₹{selectedProduct.price}</div>
             </div>
 
             {/* Color Swatches */}
@@ -109,7 +108,7 @@ export const VirtualTryOnModal = () => {
                     key={i}
                     onClick={() => setActiveColor(c)}
                     className={`w-7 h-7 rounded-full border-2 p-0.5 transition ${
-                      curColor.name === c.name ? 'border-[#C8A97E] scale-110' : 'border-transparent'
+                      curColor.name === c.name ? 'border-[#38BDF8] scale-110' : 'border-transparent'
                     }`}
                   >
                     <span className="w-full h-full rounded-full block" style={{ backgroundColor: c.hex }}></span>
@@ -119,15 +118,15 @@ export const VirtualTryOnModal = () => {
             </div>
 
             {/* Switch Frame Selector Carousel */}
-            <div className="space-y-2 pt-2 border-t border-[#262626]">
-              <span className="text-[#C8A97E] uppercase font-bold text-[10px]">Switch Frame to Try</span>
+            <div className="space-y-2 pt-2 border-t border-[#1E293B]">
+              <span className="text-[#38BDF8] uppercase font-bold text-[10px]">Switch Frame to Try</span>
               <div className="flex items-center space-x-2 overflow-x-auto pb-1">
                 {products.slice(0, 5).map(p => (
                   <button
                     key={p.id}
                     onClick={() => setSelectedProduct(p)}
                     className={`w-16 h-16 rounded-xl border overflow-hidden shrink-0 transition ${
-                      selectedProduct.id === p.id ? 'border-[#C8A97E] scale-105' : 'border-[#262626] opacity-60'
+                      selectedProduct.id === p.id ? 'border-[#38BDF8] scale-105' : 'border-[#1E293B] opacity-60'
                     }`}
                   >
                     <img src={p.images[0]} alt="" className="w-full h-full object-cover" />
@@ -143,7 +142,7 @@ export const VirtualTryOnModal = () => {
                   addToCart(selectedProduct, curColor);
                   setActiveModal('cart');
                 }}
-                className="w-full py-4 rounded-full bg-[#C8A97E] text-black font-bold text-xs uppercase tracking-widest hover:bg-[#B89768] transition flex items-center justify-center space-x-2 shadow-xl"
+                className="w-full py-4 rounded-full bg-[#0284C7] text-white font-bold text-xs uppercase tracking-wider hover:bg-[#0369A1] transition flex items-center justify-center space-x-2 shadow-xl"
               >
                 <ShoppingBag className="w-4 h-4" />
                 <span>BUY THIS FIT • ₹{selectedProduct.price}</span>
@@ -151,7 +150,7 @@ export const VirtualTryOnModal = () => {
             </div>
 
             {/* Disclaimer */}
-            <p className="text-[10px] text-gray-500 leading-snug">
+            <p className="text-[10px] text-gray-400 leading-snug">
               * AI-assisted visual recommendation. Recommendations are style suggestions and may not reflect professional optical advice.
             </p>
 

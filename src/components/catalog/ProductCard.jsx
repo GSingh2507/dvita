@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useDvita } from '../../context/DvitaContext';
-import { Heart, Camera, Scale, Eye, Star, Check } from 'lucide-react';
+import { Heart, Camera, Scale, Star } from 'lucide-react';
 
 export const ProductCard = ({ product }) => {
   const { wishlist, toggleWishlist, compareList, toggleCompare, openPdp, openVirtualTryOn } = useDvita();
@@ -9,14 +9,12 @@ export const ProductCard = ({ product }) => {
   const isWishlisted = wishlist.includes(product.id);
   const isCompared = compareList.some(p => p.id === product.id);
 
-  const discountPercent = Math.round(((product.mrp - product.price) / product.mrp) * 100);
-
   return (
-    <div className="editorial-card group rounded-2xl overflow-hidden flex flex-col justify-between relative text-[#0D0D0D]">
+    <div className="editorial-card group rounded-2xl overflow-hidden flex flex-col justify-between relative text-[#0F172A] font-sans">
       
       {/* Image Container with Hover Swap */}
       <div
-        className="relative h-72 bg-[#F4F0EA] overflow-hidden cursor-pointer"
+        className="relative h-72 bg-[#E0F2FE]/40 overflow-hidden cursor-pointer"
         onClick={() => openPdp(product)}
         onMouseEnter={() => product.images[1] && setActiveImageIndex(1)}
         onMouseLeave={() => setActiveImageIndex(0)}
@@ -28,14 +26,14 @@ export const ProductCard = ({ product }) => {
         />
 
         {/* Badges Top Left */}
-        <div className="absolute top-3 left-3 flex flex-col gap-1.5 z-10 font-mono text-[9px] uppercase font-bold tracking-widest">
+        <div className="absolute top-3 left-3 flex flex-col gap-1.5 z-10 text-[9px] uppercase font-bold tracking-wider">
           {product.isPolarised && (
-            <span className="px-2 py-0.5 rounded bg-black/80 backdrop-blur-md text-[#C8A97E]">
+            <span className="px-2 py-0.5 rounded bg-[#0F172A]/90 backdrop-blur-md text-[#38BDF8]">
               POLARISED
             </span>
           )}
           {product.isBestseller && (
-            <span className="px-2 py-0.5 rounded bg-[#C8A97E] text-black">
+            <span className="px-2 py-0.5 rounded bg-[#0284C7] text-white">
               BESTSELLER
             </span>
           )}
@@ -47,9 +45,9 @@ export const ProductCard = ({ product }) => {
             e.stopPropagation();
             toggleWishlist(product.id);
           }}
-          className="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 backdrop-blur-md border border-[#0D0D0D]/10 flex items-center justify-center shadow-md transition hover:scale-110 z-10"
+          className="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 backdrop-blur-md border border-[#0284C7]/20 flex items-center justify-center shadow-md transition hover:scale-110 z-10"
         >
-          <Heart className={`w-4 h-4 transition ${isWishlisted ? 'fill-red-500 text-red-500' : 'text-[#0D0D0D]'}`} />
+          <Heart className={`w-4 h-4 transition ${isWishlisted ? 'fill-red-500 text-red-500' : 'text-[#0F172A]'}`} />
         </button>
 
         {/* Compare Icon Trigger Top Right 2 */}
@@ -59,7 +57,7 @@ export const ProductCard = ({ product }) => {
             toggleCompare(product);
           }}
           className={`absolute top-14 right-3 w-9 h-9 rounded-full backdrop-blur-md border flex items-center justify-center shadow-md transition hover:scale-110 z-10 ${
-            isCompared ? 'bg-[#0D0D0D] text-[#C8A97E] border-[#0D0D0D]' : 'bg-white/90 text-[#0D0D0D] border-[#0D0D0D]/10'
+            isCompared ? 'bg-[#0284C7] text-white border-[#0284C7]' : 'bg-white/90 text-[#0F172A] border-[#0284C7]/20'
           }`}
           title="Compare Frame"
         >
@@ -73,7 +71,7 @@ export const ProductCard = ({ product }) => {
               e.stopPropagation();
               openVirtualTryOn(product);
             }}
-            className="flex-1 py-2 rounded-full bg-[#0D0D0D] text-[#C8A97E] font-mono text-[10px] font-bold tracking-widest uppercase hover:bg-[#C8A97E] hover:text-black transition shadow-xl flex items-center justify-center space-x-1"
+            className="flex-1 py-2 rounded-full bg-[#0284C7] text-white text-[10px] font-bold tracking-wider uppercase hover:bg-[#0369A1] transition shadow-xl flex items-center justify-center space-x-1.5"
           >
             <Camera className="w-3.5 h-3.5" />
             <span>TRY ON</span>
@@ -82,30 +80,30 @@ export const ProductCard = ({ product }) => {
       </div>
 
       {/* Card Info Section */}
-      <div className="p-4 space-y-2 flex-1 flex flex-col justify-between">
+      <div className="p-4 space-y-2 flex-1 flex flex-col justify-between bg-white">
         <div>
-          <div className="flex items-center justify-between text-[11px] font-mono text-[#0D0D0D]/60 mb-1">
+          <div className="flex items-center justify-between text-[11px] text-[#0F172A]/60 mb-1 font-medium">
             <span>{product.subcategory} • {product.gender}</span>
-            <div className="flex items-center space-x-1 text-[#C8A97E] font-bold">
-              <Star className="w-3 h-3 fill-[#C8A97E] text-[#C8A97E]" />
+            <div className="flex items-center space-x-1 text-[#0284C7] font-bold">
+              <Star className="w-3 h-3 fill-[#0284C7] text-[#0284C7]" />
               <span>{product.rating}</span>
             </div>
           </div>
 
           <h3
             onClick={() => openPdp(product)}
-            className="font-editorial text-lg font-bold text-[#0D0D0D] hover:text-[#C8A97E] cursor-pointer transition line-clamp-1"
+            className="font-bold text-base text-[#0F172A] hover:text-[#0284C7] cursor-pointer transition line-clamp-1"
           >
             {product.name}
           </h3>
 
-          <p className="text-[11px] text-[#0D0D0D]/70 line-clamp-1 mt-0.5">
+          <p className="text-[11px] text-[#0F172A]/70 line-clamp-1 mt-0.5">
             {product.subtitle}
           </p>
         </div>
 
         {/* Swatches & Pricing */}
-        <div className="pt-2 border-t border-[#0D0D0D]/08 flex items-center justify-between">
+        <div className="pt-2 border-t border-gray-100 flex items-center justify-between">
           {/* Color swatches */}
           <div className="flex items-center space-x-1.5">
             {product.colors.map((c, i) => (
@@ -119,8 +117,8 @@ export const ProductCard = ({ product }) => {
           </div>
 
           {/* Pricing */}
-          <div className="text-right font-mono">
-            <span className="text-xs font-bold text-[#0D0D0D]">₹{product.price}</span>
+          <div className="text-right">
+            <span className="text-xs font-bold text-[#0F172A]">₹{product.price}</span>
             {product.mrp > product.price && (
               <span className="text-[10px] text-gray-400 line-through ml-1.5">
                 ₹{product.mrp}

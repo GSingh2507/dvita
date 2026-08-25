@@ -56,17 +56,17 @@ export const CategoryGrid = () => {
   };
 
   return (
-    <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-[#0D0D0D]/10 pb-6">
+    <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12 font-sans">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-[#0284C7]/15 pb-6">
         <div>
-          <span className="text-xs font-mono text-[#C8A97E] tracking-widest uppercase font-bold block mb-1">
+          <span className="text-xs font-semibold text-[#0284C7] tracking-widest uppercase block mb-1">
             EXPLORE THE SPECTRUM
           </span>
-          <h2 className="font-editorial text-3xl sm:text-4xl font-black text-[#0D0D0D]">
+          <h2 className="font-extrabold text-3xl sm:text-4xl text-[#0F172A]">
             Curated Eyewear Categories
           </h2>
         </div>
-        <p className="text-xs font-mono text-[#0D0D0D]/60 max-w-xs mt-2 sm:mt-0 text-right">
+        <p className="text-xs text-[#0F172A]/70 max-w-xs mt-2 sm:mt-0 text-right">
           Handcrafted frames engineered for optical clarity, lightweight comfort, and distinct personal style.
         </p>
       </div>
@@ -77,7 +77,7 @@ export const CategoryGrid = () => {
           <div
             key={cat.id}
             onClick={() => handleSelectCat(cat.id)}
-            className={`${cat.span} group relative h-80 sm:h-96 rounded-2xl overflow-hidden cursor-pointer shadow-lg transition duration-500 hover:shadow-2xl`}
+            className={`${cat.span} group relative h-80 sm:h-96 rounded-2xl overflow-hidden cursor-pointer shadow-md transition duration-500 hover:shadow-2xl`}
           >
             {/* Image */}
             <img
@@ -85,20 +85,20 @@ export const CategoryGrid = () => {
               alt={cat.title}
               className="w-full h-full object-cover object-center group-hover:scale-105 transition duration-700"
             />
-            {/* Dark Gradient Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0D0D0D]/90 via-[#0D0D0D]/30 to-transparent group-hover:from-[#0D0D0D]/95 transition"></div>
+            {/* Dark Ocean Gradient Overlay */}
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0A1128]/90 via-[#0A1128]/30 to-transparent group-hover:from-[#0A1128]/95 transition"></div>
 
             {/* Title & Subtitle */}
             <div className="absolute bottom-0 left-0 right-0 p-6 flex items-end justify-between">
               <div>
-                <span className="text-[10px] font-mono tracking-widest uppercase text-[#C8A97E] block mb-1">
+                <span className="text-[10px] tracking-widest uppercase text-[#38BDF8] font-medium block mb-1">
                   {cat.subtitle}
                 </span>
-                <h3 className="font-editorial text-xl sm:text-2xl font-bold text-white group-hover:text-[#C8A97E] transition">
+                <h3 className="font-bold text-xl sm:text-2xl text-white group-hover:text-[#38BDF8] transition">
                   {cat.title}
                 </h3>
               </div>
-              <div className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md text-white border border-white/20 flex items-center justify-center group-hover:bg-[#C8A97E] group-hover:text-black group-hover:border-[#C8A97E] transition">
+              <div className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md text-white border border-white/20 flex items-center justify-center group-hover:bg-[#0284C7] group-hover:text-white group-hover:border-[#0284C7] transition">
                 <ArrowUpRight className="w-5 h-5" />
               </div>
             </div>
