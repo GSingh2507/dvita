@@ -1,214 +1,222 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState } from 'react';
 import {
-  INITIAL_COMMITTEES,
-  INITIAL_BUSINESSES,
-  INITIAL_SPONSOR_LEADS,
-  INITIAL_SPONSOR_INVENTORY,
-  INITIAL_EVENTS,
-  INITIAL_SALES_LEADS,
-  MONTHLY_REVENUE_CHART
+  INITIAL_PUJA_BOT_COMMITTEES,
+  INITIAL_FAQS,
+  INITIAL_EVENTS_BOT,
+  INITIAL_UNANSWERED_QUESTIONS,
+  BOT_PACKAGES
 } from '../data/initialData';
 
 const PujaConnectContext = createContext();
 
 export const PujaConnectProvider = ({ children }) => {
-  // Current active role: 'super_admin' | 'committee_admin' | 'business_user' | 'public'
-  const [activeRole, setActiveRole] = useState('super_admin');
+  // Active Role & View
+  const [activeRole, setActiveRole] = useState('committee_admin'); // 'committee_admin' | 'super_admin' | 'public'
   const [activeTab, setActiveTab] = useState('dashboard');
   const [selectedCommitteeId, setSelectedCommitteeId] = useState('puj-001');
 
   // Master Data Collections
-  const [committees, setCommittees] = useState(INITIAL_COMMITTEES);
-  const [businesses, setBusinesses] = useState(INITIAL_BUSINESSES);
-  const [sponsorLeads, setSponsorLeads] = useState(INITIAL_SPONSOR_LEADS);
-  const [sponsorInventory, setSponsorInventory] = useState(INITIAL_SPONSOR_INVENTORY);
-  const [events, setEvents] = useState(INITIAL_EVENTS);
-  const [salesLeads, setSalesLeads] = useState(INITIAL_SALES_LEADS);
+  const [committees, setCommittees] = useState(INITIAL_PUJA_BOT_COMMITTEES);
+  const [faqs, setFaqs] = useState(INITIAL_FAQS);
+  const [events, setEvents] = useState(INITIAL_EVENTS_BOT);
+  const [unansweredQuestions, setUnansweredQuestions] = useState(INITIAL_UNANSWERED_QUESTIONS);
+  const [packages, setPackages] = useState(BOT_PACKAGES);
 
-  // Active Modals & Action Centre State
-  const [activeModal, setActiveModal] = useState(null);
-  const [actionCentreFilter, setActionCentreFilter] = useState(null);
+  const selectedCommittee = committees.find(c => c.id === selectedCommitteeId || c.slug === selectedCommitteeId) || committees[0];
 
-  // 5-Minute Guided Sales Demo Scenario Step
-  const [salesDemoStep, setSalesDemoStep] = useState(1);
-  const [isDemoBarVisible, setIsDemoBarVisible] = useState(true);
-
-  // User Accounts Map
-  const DEMO_USERS = {
-    super_admin: {
-      name: "GrowGlobal HQ Team",
-      email: "admin@growglobal.demo",
-      roleName: "Super Admin (GrowGlobal Team)",
-      avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80"
-    },
-    committee_admin: {
-      name: "Amitava Banerjee",
-      email: "committee@growglobal.demo",
-      committeeName: "City Centre Sarbojanin Durga Puja",
-      roleName: "Committee Admin",
-      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80"
-    },
-    business_user: {
-      name: "Rajesh Agrawal",
-      email: "business@growglobal.demo",
-      businessName: "ABC Jewellery Durgapur",
-      roleName: "Business Partner",
-      avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80"
-    },
-    public: {
-      name: "Visitor / Guest",
-      email: "visitor@durgapur.in",
-      roleName: "Public Visitor",
-      avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80"
-    }
-  };
-
-  const currentUser = DEMO_USERS[activeRole];
-
-  // Dynamic Calculated KPI Metrics
-  const metrics = {
-    totalCommittees: 30, // Scaled platform total
-    activeCommittees: committees.filter(c => c.status === 'Active').length + 9, // 24 Active
-    totalBusinesses: 87, // Scaled market total
-    totalSponsorLeads: sponsorLeads.length + 336, // 342 total leads
-    totalSponsorshipValue: 4850000, // ₹48.5 Lakhs
-    totalGrowGlobalRevenue: 860000, // ₹8.6 Lakhs
-    whatsappUsers: 42850,
-    qrScans: 76420
-  };
-
-  // Action Centre Counts
-  const actionCentre = {
-    newSponsorLeads: sponsorLeads.filter(l => l.stage === 'NEW').length + 11, // 12
-    followupsDue: sponsorLeads.filter(l => l.nextFollowup.includes('Today')).length + 4, // 5
-    campaignsEnding: 3,
-    committeesIncomplete: committees.filter(c => c.status === 'Pending').length + 6, // 8
-    availableInventoryValue: 240000, // ₹2.4L
-    whatsappConversationsToday: 4820
-  };
-
-  // Switch Role
+  // Role Switcher
   const loginAsRole = (roleKey) => {
     setActiveRole(roleKey);
-    if (roleKey === 'super_admin') setActiveTab('dashboard');
-    else if (roleKey === 'committee_admin') setActiveTab('committee_detail');
-    else if (roleKey === 'business_user') fontTabHandler('marketplace');
-    else if (roleKey === 'public') setActiveTab('public_landing');
+    if (roleKey === 'super_admin') setActiveTab('super_admin_dashboard');
+    else if (roleKey === 'committee_admin') setActiveTab('dashboard');
+    else if (roleKey === 'public') setActiveTab('public_chatbot');
   };
 
-  const fontTabHandler = (tab) => {
+  const setTabHandler = (tab) => {
     setActiveTab(tab);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // Committee CRUD
-  const addCommittee = (newComm) => {
-    const created = {
-      id: `puj-${Date.now().toString().slice(-3)}`,
-      sponsorsCount: 0,
-      sponsorValue: 0,
-      whatsappUsers: 0,
-      qrScans: 0,
-      status: "Active",
-      ...newComm
-    };
-    setCommittees(prev => [created, ...prev]);
-    setActiveModal(null);
+  // CRUD Operations for Committee Profile
+  const updatePujaProfile = (updated) => {
+    setCommittees(prev => prev.map(c => c.id === selectedCommittee.id ? { ...c, ...updated } : c));
   };
 
-  const updateCommittee = (id, updated) => {
-    setCommittees(prev => prev.map(c => c.id === id ? { ...c, ...updated } : c));
-  };
-
-  const deleteCommittee = (id) => {
-    setCommittees(prev => prev.filter(c => c.id !== id));
-  };
-
-  // Sponsor Lead CRUD
-  const addSponsorLead = (newLead) => {
-    const created = {
-      id: `ld-${Date.now().toString().slice(-3)}`,
-      createdDate: new Date().toISOString().substring(0, 10),
-      stage: "NEW",
-      nextFollowup: "Today, 5:00 PM",
-      ...newLead
-    };
-    setSponsorLeads(prev => [created, ...prev]);
-  };
-
-  const updateSponsorLeadStage = (leadId, newStage) => {
-    setSponsorLeads(prev => prev.map(l => l.id === leadId ? { ...l, stage: newStage } : l));
-  };
-
-  // Event CRUD
+  // CRUD Operations for Schedule & Events
   const addEvent = (newEvt) => {
     const created = {
       id: `evt-${Date.now().toString().slice(-3)}`,
-      status: "Upcoming",
+      committeeId: selectedCommittee.id,
       ...newEvt
     };
     setEvents(prev => [created, ...prev]);
+  };
+
+  const updateEvent = (id, updated) => {
+    setEvents(prev => prev.map(e => e.id === id ? { ...e, ...updated } : e));
   };
 
   const deleteEvent = (id) => {
     setEvents(prev => prev.filter(e => e.id !== id));
   };
 
-  // Demo Controls
-  const resetDemoData = () => {
-    setCommittees(INITIAL_COMMITTEES);
-    setBusinesses(INITIAL_BUSINESSES);
-    setSponsorLeads(INITIAL_SPONSOR_LEADS);
-    setSponsorInventory(INITIAL_SPONSOR_INVENTORY);
-    setEvents(INITIAL_EVENTS);
-    setSalesLeads(INITIAL_SALES_LEADS);
-    setSalesDemoStep(1);
+  // CRUD Operations for FAQs
+  const addFaq = (newFaq) => {
+    const created = {
+      id: `faq-${Date.now().toString().slice(-3)}`,
+      committeeId: selectedCommittee.id,
+      ...newFaq
+    };
+    setFaqs(prev => [created, ...prev]);
   };
 
-  const loadDemoData = () => {
-    resetDemoData();
+  const updateFaq = (id, updated) => {
+    setFaqs(prev => prev.map(f => f.id === id ? { ...f, ...updated } : f));
   };
 
-  const selectedCommittee = committees.find(c => c.id === selectedCommitteeId) || committees[0];
+  const deleteFaq = (id) => {
+    setFaqs(prev => prev.filter(f => f.id !== id));
+  };
+
+  // Unanswered Question Trainer (1-Click Add to FAQ)
+  const resolveUnansweredQuestion = (id, answerText, category = "Other") => {
+    const item = unansweredQuestions.find(u => u.id === id);
+    if (item) {
+      addFaq({
+        question: item.question,
+        answer: answerText,
+        category
+      });
+      setUnansweredQuestions(prev => prev.filter(u => u.id !== id));
+    }
+  };
+
+  // BOT KNOWLEDGE MATCHING ENGINE (Bengali + English NLP)
+  const answerBotQuestion = (questionText, targetCommitteeId = selectedCommittee.id) => {
+    const comm = committees.find(c => c.id === targetCommitteeId || c.slug === targetCommitteeId) || selectedCommittee;
+    const qLower = questionText.toLowerCase().trim();
+
+    // 1. Check Exact FAQ Matches
+    const commFaqs = faqs.filter(f => f.committeeId === comm.id);
+    for (const faq of commFaqs) {
+      if (qLower.includes(faq.question.toLowerCase().trim()) || faq.question.toLowerCase().includes(qLower)) {
+        return {
+          found: true,
+          text: faq.answer,
+          source: "FAQ"
+        };
+      }
+    }
+
+    // 2. Anjali Keywords (Bengali: অঞ্জলি, সময় | English: anjali, timing, time)
+    if (qLower.includes('anjali') || qLower.includes('অঞ্জলি')) {
+      return {
+        found: true,
+        text: `🙏 *${comm.name} — অঞ্জলি সূচি*:\n📅 তারিখ: ${comm.anjaliInfo.date}\n⏰ সময়: ${comm.anjaliInfo.time}\nℹ️ নির্দেশিকা: ${comm.anjaliInfo.instructions}`,
+        source: "Anjali Info"
+      };
+    }
+
+    // 3. Bhog Keywords (Bengali: ভোগ, খাবার | English: bhog, food, coupon)
+    if (qLower.includes('bhog') || qLower.includes('ভোগ') || qLower.includes('coupon')) {
+      return {
+        found: true,
+        text: `🍱 *${comm.name} — ভোগ সূচি*:\n📅 তারিখ: ${comm.bhogInfo.date}\n⏰ সময়: ${comm.bhogInfo.startTime} - ${comm.bhogInfo.endTime}\n📍 স্থান: ${comm.bhogInfo.location}\n🎟️ কুপন প্রয়োজন: ${comm.bhogInfo.registrationRequired ? 'হ্যাঁ (কুপন সংগৃহীত রাখুন)' : 'না (সবার জন্য উন্মুক্ত)'}\nℹ️ নির্দেশিকা: ${comm.bhogInfo.instructions}`,
+        source: "Bhog Info"
+      };
+    }
+
+    // 4. Schedule / Events Keywords (Bengali: অনুষ্ঠান, নাচ, আরতি, আজ, কাল | English: event, program, schedule, today, tomorrow, dance)
+    if (qLower.includes('event') || qLower.includes('program') || qLower.includes('schedule') || qLower.includes('অনুষ্ঠান') || qLower.includes('আরতি') || qLower.includes('নাচ')) {
+      const commEvts = events.filter(e => e.committeeId === comm.id);
+      if (commEvts.length > 0) {
+        const eventList = commEvts.map(e => `• *${e.eventName}* (${e.date} @ ${e.startTime}) — ${e.venue}`).join('\n');
+        return {
+          found: true,
+          text: `🎭 *${comm.name} — সাংস্কৃতিক অনুষ্ঠান সূচি*:\n\n${eventList}`,
+          source: "Schedule"
+        };
+      }
+    }
+
+    // 5. Parking Keywords (Bengali: পার্কিং, গাড়ি | English: park, parking, car, bike)
+    if (qLower.includes('park') || qLower.includes('গাড়ি') || qLower.includes('পার্কিং')) {
+      return {
+        found: true,
+        text: `🚗 *${comm.name} — পার্কিং তথ্য*:\n${comm.parkingInfo.available ? '🟢 পার্কিং সুবিধা উপলব্ধ' : '🔴 পার্কিং সীমিত'}\n📍 স্থান: ${comm.parkingInfo.location}\n🗺️ Google Maps: ${comm.parkingInfo.mapsLink}\nℹ️ নির্দেশিকা: ${comm.parkingInfo.instructions}`,
+        source: "Parking Info"
+      };
+    }
+
+    // 6. Location / Address Keywords (Bengali: কোথায়, ঠিকানা | English: location, where, address, map)
+    if (qLower.includes('where') || qLower.includes('location') || qLower.includes('address') || qLower.includes('কোথায়') || qLower.includes('ঠিকানা')) {
+      return {
+        found: true,
+        text: `📍 *${comm.name} — অবস্থান*:\nঠিকানা: ${comm.address}\nএলাকা: ${comm.area}, দুর্গাপুর\n🗺️ Google Maps: ${comm.mapsLink}`,
+        source: "Location Info"
+      };
+    }
+
+    // 7. Contact / Emergency Keywords (Bengali: ফোন, হেল্প, পুলিশ, অ্যাম্বুলেন্স | English: contact, phone, police, help, emergency)
+    if (qLower.includes('contact') || qLower.includes('phone') || qLower.includes('police') || qLower.includes('help') || qLower.includes('emergency') || qLower.includes('ফোন') || qLower.includes('পুলিশ') || qLower.includes('অ্যাম্বুলেন্স')) {
+      return {
+        found: true,
+        text: `📞 *জরুরি ও হেল্প ডেস্ক নম্বর (Verified)*:\n• হেল্প ডেস্ক: ${comm.emergencyContacts.helpDesk}\n• সম্পাদক (${comm.emergencyContacts.secretary})\n• পুলিশ: ${comm.emergencyContacts.policeContact}\n• অ্যাম্বুলেন্স: ${comm.emergencyContacts.ambulanceContact}\n• ফায়ার সার্ভিস: ${comm.emergencyContacts.fireContact}`,
+        source: "Emergency Contacts"
+      };
+    }
+
+    // 8. UNANSWERED FALLBACK (No hallucination, log to queue)
+    setUnansweredQuestions(prev => {
+      const existing = prev.find(u => u.question.toLowerCase().trim() === qLower && u.committeeId === comm.id);
+      if (existing) {
+        return prev.map(u => u.id === existing.id ? { ...u, count: u.count + 1 } : u);
+      }
+      return [{
+        id: `un-${Date.now().toString().slice(-3)}`,
+        committeeId: comm.id,
+        question: questionText,
+        askedDate: "Today",
+        count: 1,
+        status: "Unanswered"
+      }, ...prev];
+    });
+
+    const isBengali = /[\u0980-\u09FF]/.test(questionText);
+    const fallbackMsg = isBengali
+      ? `দুঃখিত, এই তথ্যটি এখন আমার কাছে নেই। আরও সাহায্যের জন্য পুজো কমিটির হেল্প ডেস্কে যোগাযোগ করুন (${comm.phone})।`
+      : `Sorry, I don't have that information right now. Please contact the Puja Committee Help Desk for assistance (${comm.phone}).`;
+
+    return {
+      found: false,
+      text: fallbackMsg,
+      source: "Fallback"
+    };
+  };
 
   return (
     <PujaConnectContext.Provider value={{
       activeRole,
-      setActiveRole,
       loginAsRole,
-      currentUser,
-      DEMO_USERS,
       activeTab,
-      setActiveTab: fontTabHandler,
+      setActiveTab: setTabHandler,
       committees,
-      businesses,
-      sponsorLeads,
-      sponsorInventory,
-      events,
-      salesLeads,
-      monthlyRevenueData: MONTHLY_REVENUE_CHART,
-      metrics,
-      actionCentre,
       selectedCommitteeId,
       setSelectedCommitteeId,
       selectedCommittee,
-      activeModal,
-      setActiveModal,
-      actionCentreFilter,
-      setActionCentreFilter,
-      salesDemoStep,
-      setSalesDemoStep,
-      isDemoBarVisible,
-      setIsDemoBarVisible,
-      addCommittee,
-      updateCommittee,
-      deleteCommittee,
-      addSponsorLead,
-      updateSponsorLeadStage,
+      faqs,
+      events,
+      unansweredQuestions,
+      packages,
+      updatePujaProfile,
       addEvent,
+      updateEvent,
       deleteEvent,
-      resetDemoData,
-      loadDemoData
+      addFaq,
+      updateFaq,
+      deleteFaq,
+      resolveUnansweredQuestion,
+      answerBotQuestion
     }}>
       {children}
     </PujaConnectContext.Provider>

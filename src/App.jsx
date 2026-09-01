@@ -2,23 +2,18 @@ import React from 'react';
 import { PujaConnectProvider, usePujaConnect } from './context/PujaConnectContext';
 import { Header } from './components/layout/Header';
 import { Sidebar } from './components/layout/Sidebar';
-import { SalesDemoBar } from './components/layout/SalesDemoBar';
 import { LoginPage } from './components/auth/LoginPage';
-import { SuperAdminDashboard } from './components/dashboard/SuperAdminDashboard';
-import { RevenueDashboard } from './components/dashboard/RevenueDashboard';
-import { CommitteeList } from './components/committees/CommitteeList';
-import { CommitteeDetailView } from './components/committees/CommitteeDetailView';
-import { SponsorPipeline } from './components/sponsorship/SponsorPipeline';
-import { BusinessMarketplace } from './components/marketplace/BusinessMarketplace';
-import { WhatsAppChatbot } from './components/whatsapp/WhatsAppChatbot';
-import { EventManager } from './components/events/EventManager';
-import { QrCampaignManager } from './components/qr/QrCampaignManager';
-import { AiAssistant } from './components/ai/AiAssistant';
-import { ReportsGenerator } from './components/reports/ReportsGenerator';
-import { SalesCrm } from './components/reports/SalesCrm';
-import { SettingsView } from './components/settings/SettingsView';
-import { LandingPage } from './components/public/LandingPage';
-import { PublicPujaPage } from './components/public/PublicPujaPage';
+import { PujaBotDashboard } from './components/pujabot/PujaBotDashboard';
+import { PujaProfileManager } from './components/pujabot/PujaProfileManager';
+import { PujaScheduleManager } from './components/pujabot/PujaScheduleManager';
+import { AnjaliBhogManager } from './components/pujabot/AnjaliBhogManager';
+import { FaqManager } from './components/pujabot/FaqManager';
+import { ParkingEmergencyManager } from './components/pujabot/ParkingEmergencyManager';
+import { UnansweredQuestionsQueue } from './components/pujabot/UnansweredQuestionsQueue';
+import { PujaBotAnalytics } from './components/pujabot/PujaBotAnalytics';
+import { PujaBotQrManager } from './components/pujabot/PujaBotQrManager';
+import { SuperAdminBotView } from './components/pujabot/SuperAdminBotView';
+import { PublicChatbotPage } from './components/public/PublicChatbotPage';
 
 const MainLayout = () => {
   const { activeTab, activeRole } = usePujaConnect();
@@ -27,19 +22,12 @@ const MainLayout = () => {
     return <LoginPage />;
   }
 
-  if (activeTab === 'public_landing') {
-    return <LandingPage />;
-  }
-
-  if (activeTab === 'public_puja' || activeRole === 'public') {
-    return <PublicPujaPage />;
+  if (activeTab === 'public_chatbot' || activeRole === 'public') {
+    return <PublicChatbotPage />;
   }
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A] flex flex-col font-sans selection:bg-[#4F46E5] selection:text-white">
-      {/* 5-Minute Guided Sales Demo Bar */}
-      <SalesDemoBar />
-
       {/* Top Header */}
       <Header />
 
@@ -48,20 +36,26 @@ const MainLayout = () => {
         <Sidebar />
         
         <main className="flex-1 min-w-0 pb-16">
-          {activeTab === 'dashboard' && <SuperAdminDashboard />}
-          {activeTab === 'revenue' && <RevenueDashboard />}
-          {activeTab === 'committees' && <CommitteeList />}
-          {activeTab === 'committee_detail' && <CommitteeDetailView />}
-          {activeTab === 'sponsorship' && <SponsorPipeline />}
-          {activeTab === 'marketplace' && <BusinessMarketplace />}
-          {activeTab === 'whatsapp' && <WhatsAppChatbot />}
-          {activeTab === 'events' && <EventManager />}
-          {activeTab === 'qr_campaigns' && <QrCampaignManager />}
-          {activeTab === 'ai_assistant' && <AiAssistant />}
-          {activeTab === 'reports' && <ReportsGenerator />}
-          {activeTab === 'sales_crm' && <SalesCrm />}
-          {activeTab === 'notifications' && <SuperAdminDashboard />}
-          {activeTab === 'settings' && <SettingsView />}
+          {/* Committee Admin Views */}
+          {activeTab === 'dashboard' && <PujaBotDashboard />}
+          {activeTab === 'profile' && <PujaProfileManager />}
+          {activeTab === 'schedule' && <PujaScheduleManager />}
+          {(activeTab === 'anjali' || activeTab === 'bhog') && <AnjaliBhogManager />}
+          {activeTab === 'faqs' && <FaqManager />}
+          {activeTab === 'parking_emergency' && <ParkingEmergencyManager />}
+          {activeTab === 'chatbot_simulator' && <PublicChatbotPage />}
+          {activeTab === 'analytics' && <PujaBotAnalytics />}
+          {activeTab === 'unanswered' && <UnansweredQuestionsQueue />}
+          {activeTab === 'qr_code' && <PujaBotQrManager />}
+          {activeTab === 'settings' && <PujaProfileManager />}
+
+          {/* Super Admin Views */}
+          {activeTab === 'super_admin_dashboard' && <SuperAdminBotView />}
+          {activeTab === 'super_admin_committees' && <SuperAdminBotView />}
+          {activeTab === 'super_admin_chatbots' && <SuperAdminBotView />}
+          {activeTab === 'super_admin_analytics' && <PujaBotAnalytics />}
+          {activeTab === 'super_admin_unanswered' && <UnansweredQuestionsQueue />}
+          {activeTab === 'super_admin_packages' && <SuperAdminBotView />}
         </main>
       </div>
     </div>

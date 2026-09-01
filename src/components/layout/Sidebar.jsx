@@ -1,29 +1,35 @@
 import React from 'react';
 import { usePujaConnect } from '../../context/PujaConnectContext';
-import { Home, Flame, Handshake, Store, MessageSquare, Calendar, QrCode, BarChart3, DollarSign, Bot, FileText, Bell, Settings, Target } from 'lucide-react';
+import { Home, Flame, Calendar, Heart, Utensils, HelpCircle, Car, MessageSquare, BarChart3, AlertCircle, QrCode, Settings, ShieldCheck, DollarSign, Building2 } from 'lucide-react';
 
 export const Sidebar = () => {
-  const { activeRole, activeTab, setActiveTab, actionCentre } = usePujaConnect();
+  const { activeRole, activeTab, setActiveTab, unansweredQuestions } = usePujaConnect();
 
-  const menuItems = [
-    { id: 'dashboard', label: 'Dashboard', icon: Home, roles: ['super_admin'] },
-    { id: 'committee_detail', label: 'My Puja Portal', icon: Flame, roles: ['committee_admin'] },
-    { id: 'committees', label: 'Puja Committees', icon: Flame, roles: ['super_admin'] },
-    { id: 'sponsorship', label: 'Sponsorship Pipeline', icon: Handshake, badge: actionCentre.newSponsorLeads, roles: ['super_admin', 'committee_admin', 'business_user'] },
-    { id: 'marketplace', label: 'Business Marketplace', icon: Store, roles: ['super_admin', 'committee_admin', 'business_user'] },
-    { id: 'whatsapp', label: 'WhatsApp Assistant', icon: MessageSquare, roles: ['super_admin', 'committee_admin'] },
-    { id: 'events', label: 'Event Manager', icon: Calendar, roles: ['super_admin', 'committee_admin'] },
-    { id: 'qr_campaigns', label: 'QR Campaigns', icon: QrCode, roles: ['super_admin', 'committee_admin'] },
-    { id: 'revenue', label: 'Revenue Overview', icon: DollarSign, roles: ['super_admin'] },
-    { id: 'ai_assistant', label: 'Puja AI Assistant', icon: Bot, roles: ['super_admin', 'committee_admin'] },
-    { id: 'reports', label: 'Reports Generator', icon: FileText, roles: ['super_admin', 'committee_admin', 'business_user'] },
-    { id: 'sales_crm', label: 'Sales CRM', icon: Target, roles: ['super_admin'] },
-    { id: 'notifications', label: 'Notifications', icon: Bell, badge: actionCentre.newSponsorLeads, roles: ['super_admin', 'committee_admin', 'business_user'] },
-    { id: 'settings', label: 'Settings', icon: Settings, roles: ['super_admin'] },
+  const committeeMenuItems = [
+    { id: 'dashboard', label: 'Dashboard', icon: Home },
+    { id: 'profile', label: 'Puja Profile', icon: Flame },
+    { id: 'schedule', label: 'Schedule', icon: Calendar },
+    { id: 'anjali', label: 'Anjali Info', icon: Heart },
+    { id: 'bhog', label: 'Bhog Info', icon: Utensils },
+    { id: 'faqs', label: 'FAQs', icon: HelpCircle },
+    { id: 'parking_emergency', label: 'Parking & Emergency', icon: Car },
+    { id: 'chatbot_simulator', label: 'Chatbot Simulator', icon: MessageSquare },
+    { id: 'analytics', label: 'Analytics', icon: BarChart3 },
+    { id: 'unanswered', label: 'Unanswered Questions', icon: AlertCircle, badge: unansweredQuestions.length },
+    { id: 'qr_code', label: 'QR Code', icon: QrCode },
+    { id: 'settings', label: 'Settings', icon: Settings },
   ];
 
-  // Filter items visible to active role
-  const visibleItems = menuItems.filter(item => item.roles.includes(activeRole));
+  const superAdminMenuItems = [
+    { id: 'super_admin_dashboard', label: 'Dashboard', icon: Home },
+    { id: 'super_admin_committees', label: 'Puja Committees', icon: Building2 },
+    { id: 'super_admin_chatbots', label: 'All Chatbots', icon: MessageSquare },
+    { id: 'super_admin_analytics', label: 'Platform Analytics', icon: BarChart3 },
+    { id: 'super_admin_unanswered', label: 'Unanswered Queue', icon: AlertCircle, badge: unansweredQuestions.length },
+    { id: 'super_admin_packages', label: 'Packages & Pricing', icon: DollarSign },
+  ];
+
+  const menuItems = activeRole === 'super_admin' ? superAdminMenuItems : committeeMenuItems;
 
   return (
     <aside className="w-64 bg-slate-900 text-slate-300 min-h-screen p-4 flex flex-col justify-between hidden md:flex shrink-0 select-none font-sans">
@@ -33,13 +39,13 @@ export const Sidebar = () => {
         <div className="p-3 rounded-2xl bg-slate-800/80 border border-slate-700 space-y-1">
           <span className="text-[9px] font-bold text-indigo-400 uppercase tracking-widest block">ACTIVE PERSONA</span>
           <div className="text-xs font-extrabold text-white uppercase tracking-wider">
-            {activeRole.replace('_', ' ')} MODE
+            {activeRole === 'super_admin' ? 'GROWGLOBAL SUPER ADMIN' : 'COMMITTEE ADMIN'}
           </div>
         </div>
 
         {/* Navigation List */}
         <nav className="space-y-1">
-          {visibleItems.map(item => {
+          {menuItems.map(item => {
             const Icon = item.icon;
             const isActive = activeTab === item.id;
             return (
@@ -59,7 +65,7 @@ export const Sidebar = () => {
 
                 {item.badge > 0 && (
                   <span className={`px-2 py-0.5 rounded-full text-[9px] font-bold ${
-                    isActive ? 'bg-white text-indigo-700' : 'bg-indigo-900 text-indigo-300'
+                    isActive ? 'bg-white text-indigo-700' : 'bg-rose-600 text-white'
                   }`}>
                     {item.badge}
                   </span>
